@@ -1,0 +1,17 @@
+{
+  "name": "Hub Pessoal — Cristian Borges",
+  "short_name": "Hub Pessoal",
+  "description": "Central de Apps, Projetos e Links Pessoais",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0E1524",
+  "theme_color": "#0E1524",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

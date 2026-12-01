@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0E1524" />
+  <title>Hub Pessoal — Cristian Borges</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('hub_theme');
+        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    /* Editorial Fintech (Deep Spruce & Oxford) */
+    :root {
+      --bg: #F1F4F7;
+      --bg-grad:
+        radial-gradient(ellipse 75% 48% at 12% -10%, rgba(31, 111, 92, .06), transparent 58%),
+        radial-gradient(ellipse 60% 45% at 90% 4%, rgba(26, 37, 61, .04), transparent 56%);
+      --surface: rgba(253, 254, 255, .95);
+      --surface-solid: #FDFEFF;
+      --surface-2: #EBF0F5;
+      --line: rgba(20, 32, 52, .13);
+      --line-strong: rgba(20, 32, 52, .22);
+      --text: #162033;
+      --muted: #566275;
+      --label: #647084;
+
+      --accent: #1F6F5C;
+      --accent-fill: #1F6F5C;
+      --accent-fill-2: #175748;
+      --accent-soft: rgba(31, 111, 92, .11);
+      --bronze: #B57428;
+      --bronze-soft: rgba(181, 116, 40, .12);
+
+      --pos: #1B7A5E;
+      --neg: #B5471A;
+      --warn: #B57428;
+      --btn-ink: #F8FAFC;
+
+      --row-hover: rgba(31, 111, 92, .045);
+      --hdr-bg: rgba(253, 254, 255, .90);
+      --glass-shadow: 0 2px 8px rgba(15, 23, 42, .05), 0 10px 26px rgba(15, 23, 42, .055);
+      --r: 16px;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #0E1524;
+      --bg-grad:
+        radial-gradient(ellipse 72% 48% at 12% -10%, rgba(31, 111, 92, .18), transparent 58%),
+        radial-gradient(ellipse 64% 45% at 88% 4%, rgba(35, 52, 80, .36), transparent 56%);
+      --surface: rgba(28, 41, 66, .86);
+      --surface-solid: #1C2942;
+      --surface-2: rgba(39, 56, 86, .74);
+      --line: rgba(218, 226, 238, .13);
+      --line-strong: rgba(218, 226, 238, .25);
+      --text: #F3F6FA;
+      --muted: rgba(204, 214, 228, .76);
+      --label: rgba(186, 198, 216, .62);
+
+      --accent: #4FB89A;
+      --accent-fill: #1F6F5C;
+      --accent-fill-2: #175748;
+      --accent-soft: rgba(79, 184, 154, .14);
+      --bronze: #CE8A39;
+      --bronze-soft: rgba(206, 138, 57, .15);
+
+      --pos: #7FD1B0;
+      --neg: #D97042;
+      --warn: #CE8A39;
+      --btn-ink: #F3F6FA;
+
+      --row-hover: rgba(218, 226, 238, .055);
+      --hdr-bg: rgba(14, 21, 36, .88);
+      --glass-shadow: 0 10px 28px rgba(4, 8, 16, .44), inset 0 1px 0 rgba(255, 255, 255, .07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-variant-numeric: tabular-nums;
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    .ico { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .ico-sm { width: 14px; height: 14px; }
+
+    /* Layout Shell */
+    .shell { display: flex; min-height: 100vh; }
+
+    .sidebar {
+      display: none;
+      width: 264px;
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 30;
+      background: var(--hdr-bg);
+      border-right: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 22px 16px;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .main-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--hdr-bg);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .content {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @media (min-width: 1024px) {
+      .sidebar { display: flex; }
+      .main-wrap { padding-left: 264px; }
+      .mobile-brand { display: none !important; }
+      .mobile-filters { display: none !important; }
+      .topbar-inner { padding: 16px 32px; }
+      .content { padding: 28px 32px 64px; }
+    }
+
+    /* Brand */
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .monogram {
+      width: 36px; height: 36px; border-radius: 12px;
+      background: var(--accent-fill);
+      color: var(--bronze);
+      font-weight: 700; font-size: 13px; letter-spacing: -0.04em;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: inset 0 0 0 1px rgba(206, 138, 57, .42);
+      flex-shrink: 0;
+    }
+    .brand-title { font-size: 15px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+
+    /* Section Label */
+    .sec-label {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.09em; color: var(--label);
+    }
+    .sec-label::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+    /* Sidebar nav items */
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
+    .nav-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 9px 12px; border-radius: 11px; border: none;
+      background: transparent; color: var(--muted); font-size: 13px; font-weight: 500;
+      cursor: pointer; transition: background .15s, color .15s; text-align: left;
+    }
+    .nav-btn:hover { background: var(--row-hover); color: var(--text); }
+    .nav-btn.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+    .nav-count { font-size: 11px; color: var(--label); font-weight: 600; }
+    .nav-btn.active .nav-count { color: var(--accent); }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 14px; border-radius: 12px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; border: 1px solid transparent; transition: all .15s ease;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--accent-fill); color: var(--btn-ink); }
+    .btn-primary:hover { background: var(--accent-fill-2); }
+    .btn-ghost { background: transparent; border-color: var(--line); color: var(--text); }
+    .btn-ghost:hover { background: var(--row-hover); border-color: var(--line-strong); }
+    .btn-icon {
+      width: 36px; height: 36px; padding: 0; border-radius: 11px;
+      background: var(--surface-solid); border: 1px solid var(--line); color: var(--muted);
+    }
+    .btn-icon:hover { color: var(--text); border-color: var(--line-strong); }
+
+    .search-box {
+      position: relative; flex: 1; min-width: 200px; max-width: 420px;
+    }
+    .search-box .ico {
+      position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none;
+    }
+    .search-input {
+      width: 100%; padding: 9px 44px 9px 36px; border-radius: 12px;
+      background: var(--surface-solid); border: 1px solid var(--line);
+      font-size: 13px; color: var(--text);
+    }
+    .search-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    .kbd-hint {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      font-size: 10px; font-weight: 600; color: var(--label);
+      border: 1px solid var(--line); border-radius: 6px; padding: 2px 5px;
+    }
+
+    /* KPI Strip */
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (min-width: 768px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+    .kpi-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
+      box-shadow: var(--glass-shadow); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      padding: 18px 20px;
+    }
+    .kpi-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--label); }
+    .kpi-val { font-size: 26px; font-weight: 600; letter-spacing: -0.03em; margin-top: 6px; line-height: 1.1; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+    /* Mobile filter pills */
+    .mobile-filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+    .pill {
+      padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--line); background: var(--surface-solid); color: var(--muted);
+      cursor: pointer; white-space: nowrap;
+    }
+    .pill.active { background: var(--accent-fill); color: var(--btn-ink); border-color: transparent; }
+
+    /* Project Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 680px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1180px) { .cards-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color .15s, transform .15s;
+    }
+    .card:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+    .card-bronze-bar { height: 3px; width: 100%; background: var(--bronze); }
+    .card-body { padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+    .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .card-ico-box {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--accent-soft); color: var(--accent);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .card-actions-mini { display: flex; align-items: center; gap: 4px; }
+    .mini-btn {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid transparent;
+      background: transparent; color: var(--muted); display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all .15s;
+    }
+    .mini-btn:hover { background: var(--row-hover); color: var(--text); border-color: var(--line); }
+    .mini-btn.pinned { color: var(--bronze); }
+
+    .card-title { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; }
+    .card-desc { font-size: 12.5px; color: var(--muted); line-height: 1.55; flex: 1; }
+
+    .meta-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 11px; color: var(--muted); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .badge {
+      font-size: 10.5px; font-weight: 600; padding: 3px 8px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--line); color: var(--muted);
+    }
+    .badge-active { background: var(--accent-soft); border-color: transparent; color: var(--pos); }
+    .badge-wip { background: var(--bronze-soft); border-color: transparent; color: var(--bronze); }
+
+    .tags-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag { font-size: 10.5px; color: var(--label); background: var(--surface-2); padding: 2px 8px; border-radius: 6px; }
+
+    .card-foot {
+      padding: 12px 22px 16px;
+      border-top: 1px solid var(--line);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .card-foot .btn-primary { flex: 1; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(14, 21, 36, .62); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface-solid); border: 1px solid var(--line-strong);
+      border-radius: 18px; box-shadow: var(--glass-shadow); padding: 24px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 540px) { .form-grid-2 { grid-template-columns: 1fr 1fr; } }
+    .field label { display: block; font-size: 11.5px; font-weight: 600; margin-bottom: 5px; color: var(--text); }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      background: var(--bg); border: 1px solid var(--line); font-size: 13px;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1; text-align: center; padding: 48px 20px;
+      background: var(--surface); border: 1px dashed var(--line-strong); border-radius: var(--r);
+      color: var(--muted); font-size: 13px;
+    }
+
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 80;
+      background: var(--accent-fill); color: var(--btn-ink);
+      padding: 10px 16px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      box-shadow: var(--glass-shadow); opacity: 0; pointer-events: none;
+      transform: translateY(8px); transition: all .2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .sidebar-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 8px; }
+    .sync-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 12px 16px; border-radius: 12px;
+      background: var(--bronze-soft); border: 1px solid var(--bronze);
+      font-size: 12px; color: var(--text);
+    }
+    .sync-banner.show { display: flex; }
+
+    @media print { body { background: #fff; color: #000; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="monogram">CB</div>
+        <div>
+          <div class="brand-title">Hub Pessoal</div>
+          <div class="brand-sub">Cristian Borges</div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary" id="btnNewDesktop" type="button">
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        Novo Projeto / Link
+      </button>
+
+      <div>
+        <div class="sec-label" style="margin-bottom:8px;">Categorias</div>
+        <div class="nav-list" id="sidebarCategories"></div>
+      </div>
+
+      <div>
+        <div class="sec-label" style="margin-bottom:8px;">Status</div>
+        <div class="nav-list" id="sidebarStatuses"></div>
+      </div>
+
+      <div class="sidebar-foot">
+        <div class="sec-label" style="margin-bottom:4px;">Gestão do Catálogo</div>
+        <button class="btn btn-ghost" id="btnExportJson" type="button" style="width:100%;justify-content:flex-start;">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Exportar projects.json
+        </button>
+        <button class="btn btn-ghost" id="btnResetLocal" type="button" style="width:100%;justify-content:flex-start;">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Sincronizar do GitHub
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <div class="brand mobile-brand">
+            <div class="monogram">CB</div>
+            <div>
+              <div class="brand-title">Hub Pessoal</div>
+              <div class="brand-sub">Central de Projetos</div>
+            </div>
+          </div>
+
+          <div class="search-box">
+            <svg class="ico ico-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" class="search-input" id="searchInput" placeholder="Buscar app, projeto ou tag..." autocomplete="off" />
+            <span class="kbd-hint">Ctrl K</span>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="btn btn-primary mobile-brand" id="btnNewMobile" type="button" style="padding:8px 12px;">
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              Novo
+            </button>
+            <button class="btn btn-icon" id="btnTheme" type="button" aria-label="Alternar tema" title="Alternar tema"></button>
+            <a class="btn btn-icon" href="https://github.com/cristianborges8" target="_blank" rel="noreferrer" aria-label="GitHub" title="Perfil GitHub">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Banner when local edits exist -->
+        <div class="sync-banner" id="localEditBanner">
+          <span>Você tem alterações salvas localmente neste navegador. Exporte o <code>projects.json</code> ou use a Skill no chat para publicar no GitHub.</span>
+          <div style="display:flex;gap:8px;">
+            <button class="btn btn-primary" id="btnCopyJsonBanner" type="button" style="padding:6px 11px;font-size:11.5px;">Copiar JSON</button>
+            <button class="btn btn-ghost" id="btnResetBanner" type="button" style="padding:6px 11px;font-size:11.5px;">Descartar locais</button>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <section class="kpi-grid" id="kpiGrid"></section>
+
+        <!-- Mobile category pills -->
+        <div class="mobile-filters" id="mobileFilters"></div>
+
+        <!-- Pinned Section -->
+        <section id="pinnedSection" style="display:none;flex-direction:column;gap:14px;">
+          <div class="sec-label">Fixados no Topo</div>
+          <div class="cards-grid" id="pinnedGrid"></div>
+        </section>
+
+        <!-- All Projects Section -->
+        <section style="display:flex;flex-direction:column;gap:14px;">
+          <div class="sec-label" id="listLabel">Todos os Projetos</div>
+          <div class="cards-grid" id="projectsGrid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <h2 id="modalTitle" style="font-size:18px;font-weight:700;letter-spacing:-0.025em;">Novo Projeto / Link</h2>
+        <button class="btn btn-icon" id="btnCloseModal" type="button" aria-label="Fechar">
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <form id="projectForm" class="form-grid">
+        <input type="hidden" id="fId" />
+        <div class="field">
+          <label for="fName">Nome do App / Projeto</label>
+          <input id="fName" type="text" required placeholder="Ex.: Planejamento Financeiro" />
+        </div>
+        <div class="field">
+          <label for="fDesc">Descrição curta</label>
+          <textarea id="fDesc" rows="2" placeholder="O que esse projeto resolve no dia a dia?"></textarea>
+        </div>
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label for="fAppUrl">URL do App (GitHub Pages ou Link)</label>
+            <input id="fAppUrl" type="url" required placeholder="https://cristianborges8.github.io/..." />
+          </div>
+          <div class="field">
+            <label for="fRepoUrl">URL do Repositório (opcional)</label>
+            <input id="fRepoUrl" type="url" placeholder="https://github.com/cristianborges8/..." />
+          </div>
+        </div>
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label for="fCategory">Categoria</label>
+            <select id="fCategory"></select>
+          </div>
+          <div class="field">
+            <label for="fStatus">Status</label>
+            <select id="fStatus">
+              <option value="active">Ativo</option>
+              <option value="wip">Em construção</option>
+              <option value="archived">Arquivado</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid form-grid-2">
+          <div class="field">
+            <label for="fAudience">Quem usa</label>
+            <input id="fAudience" type="text" placeholder="Ex.: Cristian, Cristian & Pedro" />
+          </div>
+          <div class="field">
+            <label for="fIcon">Ícone Lucide</label>
+            <select id="fIcon">
+              <option value="compass">Bússola (Central)</option>
+              <option value="wallet">Carteira (Finanças)</option>
+              <option value="book-open">Livro (Cultura/Leitura)</option>
+              <option value="cpu">Chip (Dados/Tech)</option>
+              <option value="home">Casa (Lar/Pets)</option>
+              <option value="heart">Saúde/Fitness</option>
+              <option value="layers">Camadas (Ferramenta)</option>
+              <option value="globe">Web / Link</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fTags">Tags (separadas por vírgula)</label>
+          <input id="fTags" type="text" placeholder="pwa, supabase, rotina" />
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;cursor:pointer;">
+          <input id="fPinned" type="checkbox" style="width:16px;height:16px;accent-color:var(--accent-fill);" />
+          Fixar no topo da página (com destaque em Bronze)
+        </label>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:8px;border-top:1px solid var(--line);">
+          <button class="btn btn-ghost" id="btnDeleteModal" type="button" style="color:var(--neg);display:none;">Excluir</button>
+          <div style="display:flex;gap:8px;margin-left:auto;">
+            <button class="btn btn-ghost" id="btnCancelModal" type="button">Cancelar</button>
+            <button class="btn btn-primary" type="submit">Salvar Projeto</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const LOCAL_KEY = 'cp_hub_custom_v1';
+    const ICONS = {
+      compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+      wallet: '<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>',
+      'book-open': '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+      cpu: '<rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/>',
+      home: '<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+      heart: '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+      layers: '<path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
+      globe: '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>'
+    };
+
+    const STATUS_LABELS = { active: 'Ativo', wip: 'Em construção', archived: 'Arquivado' };
+    let catalog = { categories: [], projects: [] };
+    let hasLocalOverrides = false;
+    let activeCategory = 'all';
+    let activeStatus = 'all';
+    let searchQuery = '';
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function updateThemeBtn() {
+      const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.getElementById('btnTheme').innerHTML = dark
+        ? '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+        : '<svg class="ico" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+    }
+
+    function saveLocal() {
+      hasLocalOverrides = true;
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(catalog.projects));
+      document.getElementById('localEditBanner').classList.add('show');
+    }
+
+    async function loadCatalog() {
+      try {
+        const res = await fetch('./projects.json?t=' + Date.now());
+        catalog = await res.json();
+      } catch {
+        catalog = {
+          owner: 'Cristian Borges',
+          categories: [{ id: 'pessoal', label: 'Pessoal' }, { id: 'casal', label: 'Casal & Casa' }],
+          projects: []
+        };
+      }
+      const saved = localStorage.getItem(LOCAL_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            catalog.projects = parsed;
+            hasLocalOverrides = true;
+            document.getElementById('localEditBanner').classList.add('show');
+          }
+        } catch {}
+      }
+      populateCategorySelect();
+      render();
+    }
+
+    function populateCategorySelect() {
+      const sel = document.getElementById('fCategory');
+      sel.innerHTML = catalog.categories.map((c) => `<option value="${c.id}">${c.label}</option>`).join('');
+    }
+
+    function getCategoryLabel(id) {
+      return (catalog.categories.find((c) => c.id === id) || {}).label || id;
+    }
+
+    function audienceDotColor(audience) {
+      const a = (audience || '').toLowerCase();
+      if (a.includes('pedro') || a.includes('casal')) return 'var(--bronze)';
+      if (a.includes('clube')) return 'var(--pos)';
+      return 'var(--accent)';
+    }
+
+    function filterProjects() {
+      return catalog.projects.filter((p) => {
+        if (activeCategory !== 'all' && p.category !== activeCategory) return false;
+        if (activeStatus !== 'all' && p.status !== activeStatus) return false;
+        if (searchQuery.trim()) {
+          const q = searchQuery.toLowerCase();
+          const hay = [p.name, p.description, p.audience, ...(p.tags || [])].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderCard(p) {
+      const iconPath = ICONS[p.icon] || ICONS.globe;
+      const statusClass = p.status === 'active' ? 'badge-active' : p.status === 'wip' ? 'badge-wip' : '';
+      return `
+        <article class="card">
+          ${p.pinned ? '<div class="card-bronze-bar"></div>' : ''}
+          <div class="card-body">
+            <div class="card-top">
+              <div class="card-ico-box">
+                <svg class="ico" viewBox="0 0 24 24">${iconPath}</svg>
+              </div>
+              <div class="card-actions-mini">
+                <button class="mini-btn ${p.pinned ? 'pinned' : ''}" data-pin="${p.id}" title="${p.pinned ? 'Desafixar' : 'Fixar no topo'}">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><line x1="12" y1="17" x2="12" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></svg>
+                </button>
+                <button class="mini-btn" data-edit="${p.id}" title="Editar projeto">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="card-title">${escapeHtml(p.name)}</h3>
+              <div class="meta-row" style="margin-top:6px;">
+                <span class="badge ${statusClass}">${STATUS_LABELS[p.status] || p.status}</span>
+                <span>${escapeHtml(getCategoryLabel(p.category))}</span>
+                ${p.audience ? `<span style="display:inline-flex;align-items:center;gap:5px;"><span class="dot" style="background:${audienceDotColor(p.audience)};"></span>${escapeHtml(p.audience)}</span>` : ''}
+              </div>
+            </div>
+
+            <p class="card-desc">${escapeHtml(p.description || '')}</p>
+
+            ${(p.tags && p.tags.length) ? `<div class="tags-row">${p.tags.map((t) => `<span class="tag">#${escapeHtml(t)}</span>`).join('')}</div>` : ''}
+          </div>
+          <div class="card-foot">
+            <a class="btn btn-primary" href="${escapeAttr(p.appUrl)}" target="_blank" rel="noreferrer">
+              Abrir App
+              <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+            </a>
+            ${p.repoUrl ? `<a class="btn btn-ghost" href="${escapeAttr(p.repoUrl)}" target="_blank" rel="noreferrer" title="Código no GitHub">GitHub</a>` : ''}
+          </div>
+        </article>
+      `;
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+    function escapeAttr(s) { return escapeHtml(s || '#'); }
+
+    function render() {
+      const all = catalog.projects;
+      const filtered = filterProjects();
+      const activeCount = all.filter((p) => p.status === 'active').length;
+      const pinnedCount = all.filter((p) => p.pinned).length;
+      const coupleCount = all.filter((p) => p.category === 'casal').length;
+
+      document.getElementById('kpiGrid').innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">Projetos no Hub</div>
+          <div class="kpi-val">${all.length}</div>
+          <div class="kpi-sub">${activeCount} ativo(s) em produção</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Fixados</div>
+          <div class="kpi-val" style="color:var(--bronze);">${pinnedCount}</div>
+          <div class="kpi-sub">Acesso imediato no topo</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Casal & Casa</div>
+          <div class="kpi-val">${coupleCount}</div>
+          <div class="kpi-sub">Apps compartilhados com Pedro</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Origem</div>
+          <div class="kpi-val" style="font-size:18px;margin-top:10px;color:${hasLocalOverrides ? 'var(--bronze)' : 'var(--pos)'};">
+            ${hasLocalOverrides ? 'Local + GitHub' : 'GitHub Sync'}
+          </div>
+          <div class="kpi-sub">Atualizado via Skill ou UI</div>
+        </div>
+      `;
+
+      // Sidebar categories
+      const cats = [{ id: 'all', label: 'Todos' }, ...catalog.categories];
+      document.getElementById('sidebarCategories').innerHTML = cats.map((c) => {
+        const cnt = c.id === 'all' ? all.length : all.filter((p) => p.category === c.id).length;
+        return `<button class="nav-btn ${activeCategory === c.id ? 'active' : ''}" data-cat="${c.id}"><span>${c.label}</span><span class="nav-count">${cnt}</span></button>`;
+      }).join('');
+
+      document.getElementById('mobileFilters').innerHTML = cats.map((c) =>
+        `<button class="pill ${activeCategory === c.id ? 'active' : ''}" data-cat="${c.id}">${c.label}</button>`
+      ).join('');
+
+      const statuses = [
+        { id: 'all', label: 'Todos os status' },
+        { id: 'active', label: 'Ativos' },
+        { id: 'wip', label: 'Em construção' },
+        { id: 'archived', label: 'Arquivados' }
+      ];
+      document.getElementById('sidebarStatuses').innerHTML = statuses.map((s) => {
+        const cnt = s.id === 'all' ? all.length : all.filter((p) => p.status === s.id).length;
+        return `<button class="nav-btn ${activeStatus === s.id ? 'active' : ''}" data-status="${s.id}"><span>${s.label}</span><span class="nav-count">${cnt}</span></button>`;
+      }).join('');
+
+      // Split pinned vs regular when not filtering deeply
+      const showPinnedSection = activeCategory === 'all' && activeStatus === 'all' && !searchQuery.trim();
+      const pinned = filtered.filter((p) => p.pinned);
+      const rest = showPinnedSection ? filtered.filter((p) => !p.pinned) : filtered;
+
+      const pinnedSec = document.getElementById('pinnedSection');
+      if (showPinnedSection && pinned.length > 0) {
+        pinnedSec.style.display = 'flex';
+        document.getElementById('pinnedGrid').innerHTML = pinned.map(renderCard).join('');
+      } else {
+        pinnedSec.style.display = 'none';
+      }
+
+      document.getElementById('listLabel').textContent = showPinnedSection
+        ? `Outros Projetos (${rest.length})`
+        : `Resultados (${rest.length})`;
+
+      document.getElementById('projectsGrid').innerHTML = rest.length > 0
+        ? rest.map(renderCard).join('')
+        : `<div class="empty-state">Nenhum projeto encontrado para este filtro.</div>`;
+    }
+
+    function openModal(project) {
+      document.getElementById('modalTitle').textContent = project ? 'Editar Projeto' : 'Novo Projeto / Link';
+      document.getElementById('fId').value = project ? project.id : '';
+      document.getElementById('fName').value = project ? project.name : '';
+      document.getElementById('fDesc').value = project ? (project.description || '') : '';
+      document.getElementById('fAppUrl').value = project ? (project.appUrl || '') : '';
+      document.getElementById('fRepoUrl').value = project ? (project.repoUrl || '') : '';
+      document.getElementById('fCategory').value = project ? project.category : (catalog.categories[0]?.id || 'pessoal');
+      document.getElementById('fStatus').value = project ? project.status : 'active';
+      document.getElementById('fAudience').value = project ? (project.audience || '') : 'Cristian';
+      document.getElementById('fIcon').value = project ? (project.icon || 'globe') : 'globe';
+      document.getElementById('fTags').value = project ? (project.tags || []).join(', ') : '';
+      document.getElementById('fPinned').checked = project ? Boolean(project.pinned) : false;
+      document.getElementById('btnDeleteModal').style.display = project ? 'inline-flex' : 'none';
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+
+    function exportJsonPayload() {
+      return JSON.stringify({ ...catalog, updatedAt: new Date().toISOString().slice(0, 10) }, null, 2);
+    }
+
+    // Event delegation
+    document.addEventListener('click', (e) => {
+      const catBtn = e.target.closest('[data-cat]');
+      if (catBtn) { activeCategory = catBtn.dataset.cat; render(); return; }
+
+      const stBtn = e.target.closest('[data-status]');
+      if (stBtn) { activeStatus = stBtn.dataset.status; render(); return; }
+
+      const pinBtn = e.target.closest('[data-pin]');
+      if (pinBtn) {
+        const item = catalog.projects.find((p) => p.id === pinBtn.dataset.pin);
+        if (item) { item.pinned = !item.pinned; saveLocal(); render(); showToast(item.pinned ? 'Fixado no topo!' : 'Removido dos fixados.'); }
+        return;
+      }
+
+      const editBtn = e.target.closest('[data-edit]');
+      if (editBtn) {
+        const item = catalog.projects.find((p) => p.id === editBtn.dataset.edit);
+        if (item) openModal(item);
+      }
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      render();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        document.getElementById('searchInput').focus();
+      } else if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('hub_theme', next);
+      updateThemeBtn();
+    });
+
+    document.getElementById('btnNewDesktop').addEventListener('click', () => openModal(null));
+    document.getElementById('btnNewMobile').addEventListener('click', () => openModal(null));
+    document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+    document.getElementById('btnCancelModal').addEventListener('click', closeModal);
+    document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    });
+
+    document.getElementById('projectForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('fId').value;
+      const name = document.getElementById('fName').value.trim();
+      if (!name) return;
+      const payload = {
+        id: id || name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString(36).slice(-3),
+        name,
+        description: document.getElementById('fDesc').value.trim(),
+        appUrl: document.getElementById('fAppUrl').value.trim(),
+        repoUrl: document.getElementById('fRepoUrl').value.trim(),
+        category: document.getElementById('fCategory').value,
+        status: document.getElementById('fStatus').value,
+        audience: document.getElementById('fAudience').value.trim(),
+        icon: document.getElementById('fIcon').value,
+        tags: document.getElementById('fTags').value.split(',').map((t) => t.trim()).filter(Boolean),
+        pinned: document.getElementById('fPinned').checked,
+        addedAt: new Date().toISOString().slice(0, 10)
+      };
+
+      if (id) {
+        catalog.projects = catalog.projects.map((p) => (p.id === id ? { ...p, ...payload } : p));
+        showToast('Projeto atualizado!');
+      } else {
+        catalog.projects.unshift(payload);
+        showToast('Projeto adicionado ao Hub!');
+      }
+      saveLocal();
+      closeModal();
+      render();
+    });
+
+    document.getElementById('btnDeleteModal').addEventListener('click', () => {
+      const id = document.getElementById('fId').value;
+      if (!id) return;
+      catalog.projects = catalog.projects.filter((p) => p.id !== id);
+      saveLocal();
+      closeModal();
+      render();
+      showToast('Projeto removido.');
+    });
+
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const blob = new Blob([exportJsonPayload()], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'projects.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('projects.json exportado!');
+    });
+
+    document.getElementById('btnCopyJsonBanner').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(exportJsonPayload());
+        showToast('JSON copiado para a área de transferência!');
+      } catch {
+        showToast('Use o botão Exportar projects.json.');
+      }
+    });
+
+    function resetLocalOverrides() {
+      localStorage.removeItem(LOCAL_KEY);
+      hasLocalOverrides = false;
+      document.getElementById('localEditBanner').classList.remove('show');
+      loadCatalog();
+      showToast('Catálogo sincronizado com o GitHub!');
+    }
+    document.getElementById('btnResetLocal').addEventListener('click', resetLocalOverrides);
+    document.getElementById('btnResetBanner').addEventListener('click', resetLocalOverrides);
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    updateThemeBtn();
+    loadCatalog();
+  </script>
+</body>
+</html>

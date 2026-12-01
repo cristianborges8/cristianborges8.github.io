@@ -1,0 +1,75 @@
+{
+  "owner": "Cristian Borges",
+  "title": "Hub Pessoal",
+  "subtitle": "Central de Apps, Projetos e Links",
+  "updatedAt": "2026-12-01",
+  "categories": [
+    { "id": "pessoal", "label": "Pessoal" },
+    { "id": "casal", "label": "Casal & Casa" },
+    { "id": "cultura", "label": "Cultura & Lazer" },
+    { "id": "dados", "label": "Dados & Portfólio" },
+    { "id": "ferramentas", "label": "Ferramentas" }
+  ],
+  "projects": [
+    {
+      "id": "planejamento-2026",
+      "name": "Central Pessoal 2026",
+      "description": "Sistema operacional pessoal: comando diário, treinos com Hevy, nutrição, hábitos, exames laboratoriais, metas 2026 e cofre de referências.",
+      "appUrl": "https://cristianborges8.github.io/Planejamento_2026/",
+      "repoUrl": "https://github.com/cristianborges8/Planejamento_2026",
+      "category": "pessoal",
+      "status": "active",
+      "icon": "compass",
+      "audience": "Cristian",
+      "pinned": true,
+      "privateRepo": true,
+      "tags": ["rotina", "saúde", "supabase", "pwa"],
+      "addedAt": "2026-12-01"
+    },
+    {
+      "id": "planejamento-financeiro",
+      "name": "Planejamento Financeiro Familiar",
+      "description": "Controle financeiro compartilhado com o Pedro: orçamento mensal, cartões, metas de reserva, fluxo de caixa e projeções.",
+      "appUrl": "https://cristianborges8.github.io/planejamento-financeiro/",
+      "repoUrl": "https://github.com/cristianborges8/planejamento-financeiro",
+      "category": "casal",
+      "status": "active",
+      "icon": "wallet",
+      "audience": "Cristian & Pedro",
+      "pinned": true,
+      "privateRepo": false,
+      "tags": ["finanças", "casal", "orçamento", "editorial-fintech"],
+      "addedAt": "2026-12-01"
+    },
+    {
+      "id": "the-coolest-reads-2026",
+      "name": "The Coolest Reads 2026",
+      "description": "Anuário interativo 2026 do clube do livro — leituras do ano, encontros, avaliações e curadoria literária.",
+      "appUrl": "https://cristianborges8.github.io/the-coolest-reads-2026/",
+      "repoUrl": "https://github.com/cristianborges8/the-coolest-reads-2026",
+      "category": "cultura",
+      "status": "active",
+      "icon": "book-open",
+      "audience": "Clube do Livro",
+      "pinned": true,
+      "privateRepo": false,
+      "tags": ["livros", "clube", "anuário"],
+      "addedAt": "2026-12-01"
+    },
+    {
+      "id": "ml-business-cases",
+      "name": "ML Business Cases",
+      "description": "Estudos de caso práticos de Machine Learning aplicados a problemas de negócio e ciência de dados.",
+      "appUrl": "https://github.com/cristianborges8/ml-business-cases",
+      "repoUrl": "https://github.com/cristianborges8/ml-business-cases",
+      "category": "dados",
+      "status": "active",
+      "icon": "cpu",
+      "audience": "Portfólio",
+      "pinned": false,
+      "privateRepo": false,
+      "tags": ["machine-learning", "dados", "python"],
+      "addedAt": "2026-12-01"
+    }
+  ]
+}
