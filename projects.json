@@ -51,24 +51,9 @@
       "status": "active",
       "icon": "book-open",
       "audience": "Clube do Livro",
-      "pinned": true,
-      "privateRepo": false,
-      "tags": ["livros", "clube", "anuário"],
-      "addedAt": "2026-12-01"
-    },
-    {
-      "id": "ml-business-cases",
-      "name": "ML Business Cases",
-      "description": "Estudos de caso práticos de Machine Learning aplicados a problemas de negócio e ciência de dados.",
-      "appUrl": "https://github.com/cristianborges8/ml-business-cases",
-      "repoUrl": "https://github.com/cristianborges8/ml-business-cases",
-      "category": "dados",
-      "status": "active",
-      "icon": "cpu",
-      "audience": "Portfólio",
       "pinned": false,
       "privateRepo": false,
-      "tags": ["machine-learning", "dados", "python"],
+      "tags": ["livros", "clube", "anuário"],
       "addedAt": "2026-12-01"
     }
   ]
